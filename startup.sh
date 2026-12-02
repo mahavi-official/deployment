@@ -107,8 +107,8 @@ BACKEND_PID=$!
 #
 # The cache is disposable: dropping it costs one API call per unique request on
 # a cold start and removes the failure mode outright.
-echo "[startup] clearing Next.js fetch cache (stale entries survive deploys otherwise)"
-rm -rf "$ROOT/frontend/.next/cache/fetch-cache"
+echo "[startup] clearing Next.js cache (stale pages and routes survive deploys otherwise)"
+rm -rf "$ROOT/frontend/.next/cache"
 
 echo "[startup] starting frontend (Next.js) on 127.0.0.1:3000"
 (cd "$ROOT/frontend" && while true; do
